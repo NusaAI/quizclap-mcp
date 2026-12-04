@@ -1,0 +1,28 @@
+name: Publish to Official MCP Registry
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install mcp-publisher and publish via GitHub OIDC
+        run: |
+          VER=$(jq -r '.version' server.json)
+          ENC_NAME=$(jq -rn --arg v "$(jq -r '.name' server.json)" '$v|@uri')
+          if curl -fsSL "https://registry.modelcontextprotocol.io/v0.1/servers/${ENC_NAME}/versions/${VER}" > /dev/null 2>&1; then
+            echo "Already published: $(jq -r '.name' server.json)@$VER"
+            exit 0
+          fi
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          chmod +x mcp-publisher
+          ./mcp-publisher validate
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

@@ -1,0 +1,30 @@
+{
+  "name": "quizclap",
+  "title": "QuizClap Live Classroom MCP Server",
+  "version": "1.1.1",
+  "icon": "https://quizclap.com/icon-512.png",
+  "description": "Remote Streamable HTTP MCP server (27 tools) for educators to author classroom events, polls, timed LaTeX quizzes, Moodle XML/GIFT banks, images and post-class misconception reports. QuizClap contains no embedded AI models and runs no AI grading or AI proctoring; no AI makes or influences any decision about a student.",
+  "endpoint": "https://quizclap.com/mcp",
+  "transport": "streamable-http",
+  "documentation": "https://quizclap.com/ai-guide",
+  "agentGuide": "https://quizclap.com/AI_AGENT_GUIDE.md",
+  "pricing": "https://quizclap.com/pricing",
+  "lastVerified": "2026-12-04",
+  "authentication": {
+    "type": "oauth2",
+    "authorizationServer": "https://quizclap.com",
+    "resourceMetadata": "https://quizclap.com/.well-known/oauth-protected-resource/mcp",
+    "scopes": [
+      "quizclap.read",
+      "quizclap.teach",
+      "quizclap.full"
+    ],
+    "instructions": "Apps with MCP sign-in connect with the address alone; the lecturer logs in and picks Read only, Teach or Full. Pro or Campus; Free lecturers can start a 14-day Pro trial on the sign-in page.",
+    "apiKey": {
+      "type": "bearer",
+      "tokenPrefix": "llk_",
+      "header": "Authorization"
+    }
+  },
+  "openapi": "https://quizclap.com/openapi.json"
+}
