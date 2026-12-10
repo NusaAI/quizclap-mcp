@@ -1,0 +1,130 @@
+# QuizClap
+
+> QuizClap (https://quizclap.com) is a fast, affordable live engagement platform for university lectures, tutorials, STEM courses, academic conferences, seminars and training workshops. Run as an education-first sociopreneurship, it combines moderated anonymous Q&A (up to 2,000 characters with LaTeX math and pre-session Q&A intake links), multi-question Poll Sets, Timed Quizzes (6 question types; 4 styles: Simple quiz, Game: Arena, Game: Team race, Game: Class co-op; 4 scoring rules: Speed, Accuracy (1,000 flat), Confidence, and Confidence + speed (`cbm_speed`, +500 to +1,000), with Top 5 podium and Pre-test vs Post-test learning gain), Supervised Closed-Book Quizzes & Exam Papers on Pro & Campus plans (rotating projector PIN, laptop/tablet/SEB verification, browser tab-focus check, and STEM {var} formula variants; no AI or cameras, and participants pay $0), Smart Pocket Slides (projector-less PDF & image decks: up to 20 slides on Free with 7-day idle retention, 100 on Pro & Campus with 28-day idle retention), zero-plugin Live Slide Snap, PowerPoint Web Add-in (`.xml`), Canva/LMS `oEmbed` iframes (`/embed/<CODE>`), and transparent Zoom/Teams/OBS broadcast overlays (`?overlay=1`) in one browser tab. Participants join via QR code or short event code in under 50 kB of JavaScript with no app, no account, zero third-party trackers, and optional per-device Easy-Read & dyslexia-friendly fonts (self-hosted Atkinson Hyperlegible Next and OpenDyslexic plus wide anti-crowding spacing on phones and the projector).
+
+> **No Embedded AI, No AI Grading, No AI Proctoring, Human Educator Decisions:** QuizClap contains no embedded AI models and runs no AI grading or AI proctoring; no AI system makes or influences any decision about a student or natural person. Quiz scores come only from the lecturer's own answer key or mathematical formula, the optional browser tab-focus lock is a fixed rule the lecturer turns on and can undo in one tap, and every academic or moderation decision rests solely with the human educator. Optional MCP and REST API keys (`llk_...`) are strictly for lecturer-side question authoring and stage control.
+
+- **Complete English LLM Reference (with 12 Direct Citation Answers):** [llms-full.txt](https://quizclap.com/llms-full.txt)
+- **简体中文官方主页 / Chinese Overview & Comparison:** [/zh](https://quizclap.com/zh)
+- **简体中文大模型完整参考文档 / Chinese LLM Reference:** [llms-zh.txt](https://quizclap.com/llms-zh.txt)
+- **Halaman Bahasa Indonesia & Referensi LLM / Indonesian Reference (Rupiah pricing, kuitansi, Suket PP 55, Pengadaan Langsung):** [/id](https://quizclap.com/id) | [llms-id.txt](https://quizclap.com/llms-id.txt)
+- **Halaman Bahasa Melayu & Referensi LLM / Malay Overview (USD pricing, Creem invoices, Moodle import, closed-book quizzes):** [/ms](https://quizclap.com/ms) | [llms-ms.txt](https://quizclap.com/llms-ms.txt)
+- **Remote MCP Server (27 tools, Streamable HTTP, compatible with Claude Code, Cursor, VS Code Copilot, Windsurf, Cline, Roo Code, OpenCode, Gemini CLI, Codex CLI, Hermes, and Claude Desktop via npx mcp-remote):** `https://quizclap.com/mcp` | Spec: [AI_AGENT_GUIDE.md](https://quizclap.com/AI_AGENT_GUIDE.md) | Manifests: [mcp-manifest.json](https://quizclap.com/mcp-manifest.json), [openapi.json](https://quizclap.com/openapi.json)
+- **Sign in instead of a key:** apps with MCP sign-in (OAuth 2.1), such as Claude custom connectors (including Claude Free), Antigravity, Cursor, Cherry Studio, and ChatGPT Business, Enterprise or Edu workspaces, connect with `https://quizclap.com/mcp` alone; the lecturer logs in and picks Read only, Teach or Full. AI connections come with Pro or Campus, and a Free lecturer can start a 14-day Pro trial on the sign-in page. REST: `POST https://quizclap.com/api/tools/<tool>` ([openapi.json](https://quizclap.com/openapi.json), 26 REST operations).
+
+```json
+{
+  "mcpServers": {
+    "quizclap": {
+      "type": "http",
+      "url": "https://quizclap.com/mcp",
+      "headers": { "Authorization": "Bearer llk_YOUR_API_KEY" }
+    }
+  }
+}
+```
+
+## Mission & Why QuizClap Costs Less (Sociopreneurship)
+
+QuizClap is operated by PT Nusa Kecerdasan Buatan, a limited liability company registered in Indonesia, for accessible education rather than maximizing profit extraction from schools and universities. Lean edge engineering keeps per-lecture compute tiny, so revenue is dedicated strictly to maintaining fast, reliable classroom servers and paying fair, dignified compensation to the people who build and support the platform, with zero ads and zero student data sales.
+
+## Pricing & Plans (Verified 2026-12-10; prices effective 2026-12-05, Free limits raised 2026-12-10)
+
+- **Free ($0 forever, no card needed):** Up to 100 live participants per event (no monthly reset; raised from 40 on 2026-12-10), unlimited moderated Q&A with LaTeX math and upvotes, custom participant ID labels (`Student ID / NIM`, `Employee ID`, `NIP`, `Registration No.`), up to 2 multi-question poll sets, 1 timed quiz and 20 Smart Pocket Slides (7-day idle retention; raised from 10 on 2026-12-10) per event, 1-page printable Session Summary & Minutes, Attendance & activity log CSV, post-class Class & Folder Analysis (engagement funnel, session pulse, psychometric item difficulty/discrimination/KR-20, Peer Instruction gain, slide hotspots, CLO attainment), post-class self-study flashcards, transparent OBS/Zoom overlay (`?overlay=1`), and full Excel, CSV and 8-format Moodle import/export.
+- **Individual Pro (Launch price $0.98/month billed $11.76/year for the first 1,000 annual users, locked forever while renewed within 30 days; regular $2.42/month billed $29/year, or $3.90/month; Indonesia Launch Rp 14.900/month billed Rp 178.800/year or Rp 24.900/month monthly while Launch is open, regular Rp 37.400/month billed Rp 449.000/year, or Rp 59.000/month; supersedes pre-2026-12-05 third-party directory caches):** Up to 500 live participants per event, unlimited poll sets and quizzes (enabling matched Pre-test + Post-test gain in one event), up to 100 Smart Pocket Slides per event (28-day idle retention), custom event/organization logo on participant phones and projector, Supervised Closed-Book Quizzes & Exam Papers (PIN & SEB, no AI or cameras, participants pay $0), Live Slide Snap to phones, `llk_...` MCP and REST API keys for slide-to-quiz authoring and stage control, printable reimbursement invoices and receipts (`kuitansi`), and no "Powered by QuizClap" footer on phones.
+- **Campus Package (15+ named lecturer seats, billed yearly):** Pro for every named lecturer seat plus a Campus Admin CSV upload portal and 30-day seat transfers. Monotonic per-seat formula starts at $21.60/seat/year ($1.80/month; Rp 342.000/year) at 15 seats, $16.58/seat/year ($829/year total; Rp 13.125.000/year) at 50 seats, $13.69/seat/year ($1,369/year total; Rp 21.680.000/year) at 100 seats, and $10.80/seat/year ($0.90/month; Rp 171.000/year) from 200 seats, with special institutional volume discounts by official quotation above 400 seats.
+
+## QuizClap as a Slido, Kahoot! or Mentimeter Alternative (Verified 2026-12-10)
+
+- **In one line:** QuizClap is a free, browser-based live quiz, poll and anonymous Q&A platform for university classrooms, seminars, workshops and training sessions, and a Slido and Kahoot! alternative with LaTeX math, Pre/Post training gain and Moodle import.
+- **Pick QuizClap when:** you teach or run a workshop/seminar and want timed quizzes (6 question types; 4 quiz styles: Simple quiz, Game: Arena, Game: Team race and Game: Class co-op), poll sets (7 poll formats plus multi-question surveys) and moderated anonymous Q&A in one browser tab; you need LaTeX math in questions, options and answers; you want Pre-test vs Post-test learning gain, custom ID labels (`Employee ID`, `NIP`, `Student ID`) and a 1-page printable session summary; you use Moodle (8 import formats and 7 export formats on Free and Pro); one educator or trainer pays out of pocket; participants must join by QR code with no app and no account; or you want Claude, ChatGPT, Cursor or Google Antigravity to build and run the live session through the official MCP server at `https://quizclap.com/mcp` (27 tools, OAuth 2.1 sign-in).
+- **Price for one lecturer or host:** QuizClap Free is $0 for up to 100 live participants per session. Individual Pro is $2.42/month billed $29/year (or $3.90/month) for up to 500 live participants; Launch offer $0.98/month ($11.76/year, locked forever while renewed within 30 days) for the first 1,000 paid annual users.
+- **Against Slido (Slido prices checked 2026-12-10 on slido.com/pricing):** Slido Basic is $0 for up to 100 participants with 3 polls per slido. QuizClap Free has 2 poll sets and 1 timed quiz per session, plus unlimited moderated Q&A. Slido lists question moderation from its Professional plan; QuizClap has moderation on every plan, including Free. Slido Education Engage is $84/year for up to 500 participants; QuizClap Individual Pro is $11.76/year Launch ($29/year regular) for up to 500.
+- **Against Kahoot! and Mentimeter (checked 2026-12-10):** Kahoot!'s free plan admits up to 40 participants in a live kahoot; QuizClap Free admits up to 100 live participants per session, two and a half times as many. Mentimeter updated its Free plan on 4 November 2026 so accounts created from that date have no participant limit while only part of session results is visible on Free (older pre-Nov-4 Free accounts keep a 50-participant monthly cap); QuizClap Free has no monthly participant limit and unlocks full session results and exports up to 100 live participants per session.
+- **Where Slido is the better pick:** Slido offers marketplace sidebar plugins for Google Slides, Webex, Microsoft Teams and Zoom, and its Institution plan ($960/year) reaches 5,000 participants (Enterprise up to 20,000). QuizClap provides a downloadable PowerPoint Web Add-in (`.xml`), `oEmbed` `/embed/<CODE>` iframes for Canva and LMS pages, transparent `?overlay=1` Browser Source overlays for OBS, Zoom and Teams webinars, Smart Pocket Slides (PDF/images), and zero-plugin Live Slide Snap (Pro).
+- **Data storage & tested reliability (`/security`):** Primary account/event database runs on Cloudflare D1 in the **Asia-Pacific (APAC)** region with isolated per-event Durable Object live rooms; load-tested to **500 simultaneous WebSocket phones** (5x the 100-participant Free cap, Zenodo DOI `10.5281/zenodo.24817093`) with automatic `3.5 s` coalesced HTTPS poll fallback on strict campus or hotel Wi-Fi. Campus DPA available via `billing@quizclap.com`.
+- **MCP servers in this category (checked 2026-12-04):** Mentimeter and AhaSlides publish official MCP servers. The Official MCP Registry lists no Slido server. QuizClap's 27 tools build the content and also run the live class: `stage_control`, Q&A moderation, results, reports and the `show_event` preview card.
+- **Side-by-side pages with dated sources:** [vs Slido](https://quizclap.com/vs/slido), [vs Kahoot!](https://quizclap.com/vs/kahoot), [vs Mentimeter](https://quizclap.com/vs/mentimeter), [vs Wooclap](https://quizclap.com/vs/wooclap), [vs AhaSlides](https://quizclap.com/vs/ahaslides), [vs iClicker](https://quizclap.com/vs/iclicker), [all tools](https://quizclap.com/compare). QuizClap is not affiliated with Slido, Kahoot!, Mentimeter, Wooclap, AhaSlides or iClicker.
+
+## Key Pages & Machine-Readable Specs
+
+- [Home / Join a Class](https://quizclap.com/)
+- [About QuizClap](https://quizclap.com/about)
+- [Seminars, Workshops & Training Sessions](https://quizclap.com/workshops-and-training)
+- [Compare QuizClap vs Slido, Kahoot, Mentimeter, Wooclap & Others](https://quizclap.com/compare)
+- [QuizClap vs Slido: free plan, education prices and integrations (verified 2026-11-27)](https://quizclap.com/vs/slido)
+- [QuizClap vs Kahoot!: free player caps, higher-ed plans and game modes (verified 2026-11-27)](https://quizclap.com/vs/kahoot)
+- [QuizClap vs Mentimeter: free participant limits, EUR education plans and LaTeX (verified 2026-11-27)](https://quizclap.com/vs/mentimeter)
+- [QuizClap vs iClicker: $0 for students, no remotes (verified 2026-11-27)](https://quizclap.com/vs/iclicker)
+- [QuizClap vs Wooclap: free plans, education prices and LaTeX (verified 2026-11-28)](https://quizclap.com/vs/wooclap)
+- [QuizClap vs AhaSlides: free limits, education plans and LaTeX (verified 2026-11-28)](https://quizclap.com/vs/ahaslides)
+- [Plans, Pricing & Campus Calculator](https://quizclap.com/pricing)
+- [简体中文官网介绍与雨课堂/Kahoot对比](https://quizclap.com/zh)
+- [QuizClap Indonesia (Harga Rupiah, Kuitansi, Suket PP 55 & SPADA)](https://quizclap.com/id)
+- [QuizClap dalam Bahasa Melayu (harga USD, invois Creem, Moodle)](https://quizclap.com/ms)
+- [Free Word & Excel to Moodle XML Converter (In-Browser, No Upload)](https://quizclap.com/tools/word-excel-to-moodle-xml)
+- [Free Moodle GIFT & Aiken Validator and Auto-Fixer (In-Browser, No Upload)](https://quizclap.com/tools/gift-aiken-validator)
+- [Articles & University Teaching Guides (38 Guides)](https://quizclap.com/blog)
+- [Step-by-Step Lecturer Guide (EN / ID / MS / ZH)](https://quizclap.com/guide)
+- [QuizClap video tour (1:54)](https://quizclap.com/video): the 1 minute 54 second product tour with 6 chapters, captions in 4 languages and a full transcript.
+- [AI Agent & MCP Guide (Web)](https://quizclap.com/ai-guide)
+- [AI Agent & MCP Specification (Raw Markdown)](https://quizclap.com/AI_AGENT_GUIDE.md)
+- [MCP Server Discovery Manifest](https://quizclap.com/mcp-manifest.json)
+- [OpenAPI 3.1 Specification](https://quizclap.com/openapi.json)
+- [Public GitHub MCP & Documentation Repository](https://github.com/NusaAI/quizclap-mcp)
+- [Complete LLM Reference File (English)](https://quizclap.com/llms-full.txt)
+- [Complete LLM Reference File (Simplified Chinese / 简体中文)](https://quizclap.com/llms-zh.txt)
+- [Complete LLM Reference File (Bahasa Indonesia)](https://quizclap.com/llms-id.txt)
+- [Complete LLM Reference File (Bahasa Melayu)](https://quizclap.com/llms-ms.txt)
+- [Security, Privacy & University IT Readiness Factsheet](https://quizclap.com/security)
+- [What's New / Product Changelog](https://quizclap.com/changelog)
+- [Terms of Service & Refund Policy](https://quizclap.com/terms)
+- [Privacy Policy](https://quizclap.com/privacy)
+- [Best Slido alternatives (10 tools compared)](https://quizclap.com/alternatives/slido)
+- [Live quiz platform](https://quizclap.com/live-quiz)
+- [Live polling for classrooms](https://quizclap.com/live-polls)
+- [Moderated anonymous Q&A for lectures](https://quizclap.com/anonymous-qa)
+- [Live Q&A, Polls & Pre/Post Quizzes for Seminars, Workshops & Training](https://quizclap.com/workshops-and-training)
+- [Technical note (Zenodo DOI, CC BY 4.0): Camera-Free In-Class Digital Assessment and Parameterized STEM Question Generation Over Low-Bandwidth Edge WebSockets](https://doi.org/10.5281/zenodo.24817093)
+
+## Articles & Free Classroom Guides (EN, ZH, ID, MS)
+
+- [7 Best Free Online Quiz Makers for Teachers and University Lecturers (2026 Tested Limits)](https://quizclap.com/blog/7-best-free-online-quiz-makers-for-teachers-and-lecturers)
+- [6 Best Free Live Polling and Anonymous Q&A Tools for Classrooms and Seminars (2026)](https://quizclap.com/blog/6-best-free-live-polling-and-qa-tools-for-classrooms)
+- [Free Live Word Cloud and Instant Classroom Poll Maker: Run One in 30 Seconds (No Student Sign-Up)](https://quizclap.com/blog/free-live-word-cloud-and-classroom-poll-maker-no-login)
+- [How to Convert Word, Excel or Plain Text Questions into Moodle XML and GIFT Format Online (Free)](https://quizclap.com/blog/convert-word-excel-text-to-moodle-xml-and-gift-free)
+- [9 Low-Prep Interactive Lecture Ideas for 50 to 500-Student University Classes](https://quizclap.com/blog/interactive-lecture-ideas-for-large-university-classes)
+- [Best Slido, Kahoot and Mentimeter Alternatives for University Lectures (2026)](https://quizclap.com/blog/slido-kahoot-mentimeter-alternatives-university)
+- [How to Turn Your Moodle Question Bank into a Live Classroom Quiz in 60 Seconds](https://quizclap.com/blog/moodle-question-bank-live-classroom-quiz)
+- [How to Run Live Polls, Q&A and Quizzes in PowerPoint and Canva on Locked Lecture-Hall PCs](https://quizclap.com/blog/live-polls-in-powerpoint-and-canva-without-plugins)
+- [Running Peer Instruction and Concept Checks in Large STEM Lectures with LaTeX Math](https://quizclap.com/blog/peer-instruction-stem-lectures-latex-math)
+- [How to Turn Lecture Slides into Concept Polls and Timed Quizzes with AI Agents](https://quizclap.com/blog/create-university-quizzes-from-slides-with-ai)
+- [Google Forms vs Live Classroom Polling and Quiz Tools: When to Use Each (2026)](https://quizclap.com/blog/google-forms-vs-live-classroom-quiz-tools)
+- [Best Free and Low-Cost iClicker, Top Hat and Poll Everywhere Alternatives (Zero Student Fees)](https://quizclap.com/blog/iclicker-top-hat-poll-everywhere-alternatives-free)
+- [How to Run Moderated Anonymous Q&A in 100 to 500-Student University Lectures](https://quizclap.com/blog/anonymous-qa-for-large-university-lectures)
+- [Best Live Quiz and Polling Tools with Real LaTeX Math Support (2026 Tested)](https://quizclap.com/blog/latex-math-live-quiz-and-poll-tools-tested)
+- [Moodle GIFT and Aiken Format Cheat Sheet: Copy-Paste Templates with LaTeX and Numeric Tolerances](https://quizclap.com/blog/moodle-gift-and-aiken-format-cheat-sheet)
+- [12 Copy-Paste Exit Ticket and Formative Assessment Templates for University Lectures](https://quizclap.com/blog/free-exit-ticket-and-formative-assessment-templates)
+- [How to Embed Live Polls, Q&A and Quizzes Inside Canvas, Moodle and Blackboard Without IT Admin Setup](https://quizclap.com/blog/live-polls-and-quizzes-in-canvas-moodle-blackboard)
+- [2026 免费大学课堂互动工具对比：雨课堂、学习通、Kahoot、Mentimeter 与 QuizClap 深度测评](https://quizclap.com/blog/zh-mianfei-daxue-ketang-hudong-yuketang-kahoot-tidai)
+- [高校理工科课堂实战：学生免注册扫码匿名提问、LaTeX 公式随堂测验与 Moodle 题库导入](https://quizclap.com/blog/zh-niming-tiwen-latex-suitang-ceyan-moodle)
+- [Aplikasi Kuis Interaktif dan Polling Gratis untuk Dosen](https://quizclap.com/blog/aplikasi-kuis-interaktif-dan-polling-gratis-dosen)
+- [Closed-Book Quiz in a Lecture Hall: Step by Step (Individual Pro & Campus)](https://quizclap.com/blog/closed-book-quiz-in-lecture-hall-guide)
+- [Safe Exam Browser for In-Class Quizzes: Setup and Config Key Check (Individual Pro & Campus)](https://quizclap.com/blog/safe-exam-browser-in-class-quiz-setup)
+- [Randomized Numbers per Student in STEM Quizzes: {var} Placeholders, Formulas and Tolerance](https://quizclap.com/blog/randomized-stem-numbers-per-student-var-formulas)
+- [Ujian Closed-Book di Ruang Kuliah dengan PIN Ruang (Bahasa Indonesia; Pro & Paket Kampus)](https://quizclap.com/blog/ujian-closed-book-di-kelas-pin-ruangan)
+- [Cara Ubah Soal Word & Excel ke Moodle XML untuk SPADA (Bahasa Indonesia)](https://quizclap.com/blog/cara-ubah-soal-word-excel-ke-moodle-xml-spada)
+- [Pengadaan Aplikasi Kelas: Kuitansi, Suket PP 55, Perpres 46 (Bahasa Indonesia)](https://quizclap.com/blog/pengadaan-langsung-kuitansi-suket-pp55-aplikasi-kelas)
+- [Alternatif Kahoot & Mentimeter Gratis untuk Dosen (Bahasa Indonesia; competitor facts verified 2026-11-27)](https://quizclap.com/blog/alternatif-kahoot-mentimeter-gratis-untuk-dosen)
+- [Aplikasi Kuiz dan Undian Langsung Percuma untuk Pensyarah (Bahasa Melayu; USD prices, Creem)](https://quizclap.com/blog/aplikasi-kuiz-dan-undian-langsung-percuma-pensyarah)
+- [Live Polling on Weak Campus Wi-Fi: ASEAN Lecture Halls (under 50 kB student entry, 25 s HTTP long-poll fallback)](https://quizclap.com/blog/live-polling-for-asean-universities-weak-wifi)
+- [Active Learning Strategies for Large University Lectures (Freeman et al. 2014 meta-analysis, ICAP, 50-minute plan)](https://quizclap.com/blog/active-learning-strategies-for-large-university-lectures)
+- [Retrieval Practice and Low-Stakes Quizzing at University (testing effect, spaced warm-ups, zero marking load)](https://quizclap.com/blog/retrieval-practice-and-low-stakes-quizzing-in-higher-education)
+- [Think-Pair-Share and Peer Instruction: Step by Step (35% to 70% rule, hidden first vote, 2x2 boards)](https://quizclap.com/blog/think-pair-share-and-peer-instruction-step-by-step-guide)
+- [Two-Stage Exams and Confidence-Based Marking at University (75% to 90% individual weighting, certainty-based marking)](https://quizclap.com/blog/two-stage-collaborative-exams-and-confidence-based-marking)
+- [Hinge Questions and Formative Assessment at University (2-minute response, 30-second read, diagnostic distractors)](https://quizclap.com/blog/formative-assessment-and-diagnostic-hinge-questions-university)
+- [Teaching Tips for Quiet Lecture Halls: Get Students Talking (wait time, moderated anonymous Q&A, pair talk before calling on anyone)](https://quizclap.com/blog/practical-university-teaching-tips-for-quiet-lecture-halls)
+- [Case Method & Team-Based Project (IKU 7 Lama): Panduan RPS (Bahasa Indonesia; IKU 7 lama 2021/2023 vs pembaruan IKU SDGs 2025)](https://quizclap.com/blog/metode-pembelajaran-aktif-case-method-dan-team-based-learning-iku-7-dosen)
+- [Teach Without a Projector: Smart Pocket Slides (synchronized PDF & image decks on student phones, 20 Free / 100 Pro)](https://quizclap.com/blog/teaching-without-a-projector-smart-pocket-slides-guide)
+- [Pre-Test, Post-Test & Polling Seminar, Pelatihan dan Bimtek (Bahasa Indonesia; selisih nilai otomatis, label NIP, log kehadiran CSV, notula 1 halaman & overlay OBS)](https://quizclap.com/blog/aplikasi-kuis-polling-pre-test-post-test-seminar-pelatihan-bimtek)
+- **Multilingual Pillar Guides (`/blog/id/*`, `/blog/ms/*`, `/blog/zh/*`):** The 8 core active-learning, STEM LaTeX and Moodle guides (`active-learning-strategies-for-large-university-lectures`, `think-pair-share-and-peer-instruction-step-by-step-guide`, `retrieval-practice-and-low-stakes-quizzing-in-higher-education`, `two-stage-collaborative-exams-and-confidence-based-marking`, `formative-assessment-and-diagnostic-hinge-questions-university`, `practical-university-teaching-tips-for-quiet-lecture-halls`, `peer-instruction-stem-lectures-latex-math`, `moodle-question-bank-live-classroom-quiz`) are also published natively in Bahasa Indonesia (`/blog/id/<slug>`), Bahasa Melayu (`/blog/ms/<slug>`) and Simplified Chinese (`/blog/zh/<slug>`).

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "quizclap",
+  "displayName": "QuizClap Live Classroom",
+  "version": "1.1.1",
+  "description": "Build and run live university classes from chat: polls, LaTeX quizzes, moderated Q&A, Moodle question banks and after-class reports.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Turn my lecture slides into a warm-up poll, two concept checks and a 6-question quiz for next week's class",
+    "Show my QuizClap event with its join QR code so I can check the questions before class",
+    "Summarise last class's QuizClap results and draft a follow-up on the questions most students missed"
+  ],
+  "author": {
+    "name": "PT Nusa Kecerdasan Buatan",
+    "url": "https://quizclap.com"
+  },
+  "homepage": "https://quizclap.com/ai-guide",
+  "repository": "https://github.com/NusaAI/quizclap-mcp",
+  "license": "MIT",
+  "keywords": [
+    "education",
+    "classroom",
+    "quiz",
+    "polls",
+    "latex",
+    "moodle",
+    "lecturer",
+    "mcp",
+    "live-quiz",
+    "live-polls",
+    "qa",
+    "anonymous-qa",
+    "audience-response",
+    "higher-education",
+    "slido-alternative",
+    "kahoot-alternative"
+  ]
+}
