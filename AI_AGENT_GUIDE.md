@@ -562,7 +562,7 @@ print(call("POST", "/events/BIO101-W04/import", {"text": gift, "format": "gift"}
 
 ### Working safely
 
-1. Run `list_events` first and follow the lecturer's code pattern (for example `BIO101-W04`). The site page names `404`, `LOGIN`, `INVITE`, `RESET`, `UNSUBSCRIBE`, `OAUTH`, `MEDIA`, `HOST`, `TA`, `SCREEN`, `EMBED`, `API`, `ASSETS`, `GUIDE`, `AI-GUIDE`, `ABOUT`, `COMPARE`, `BLOG`, `VS`, `ZH`, `ID`, `MS`, `TOOLS`, `MCP`, `PRICING`, `SIGNUP`, `TERMS`, `PRIVACY`, `SECURITY`, `CHANGELOG`, `ALTERNATIVES`, `LIVE-QUIZ`, `LIVE-POLLS`, `ANONYMOUS-QA`, `WORKSHOPS-AND-TRAINING`, `VIDEO` and `PAY` cannot be event codes.
+1. Run `list_events` first and follow the lecturer's code pattern (for example `BIO101-W04`). The site page names `404`, `LOGIN`, `INVITE`, `RESET`, `UNSUBSCRIBE`, `OAUTH`, `MEDIA`, `HOST`, `TA`, `SCREEN`, `EMBED`, `API`, `ASSETS`, `GUIDE`, `AI-GUIDE`, `ABOUT`, `COMPARE`, `BLOG`, `VS`, `ZH`, `ID`, `MS`, `TOOLS`, `MCP`, `PRICING`, `SIGNUP`, `TERMS`, `PRIVACY`, `SECURITY`, `CHANGELOG`, `ALTERNATIVES`, `LIVE-QUIZ`, `LIVE-POLLS`, `ANONYMOUS-QA`, `WORKSHOPS-AND-TRAINING`, `VIDEO`, `PAY` and `DPA` cannot be event codes.
 2. `create_event` and `add_content` are all or nothing: on any error nothing is added and each problem is listed with its place. Fix those items and send again.
 3. Check with `get_event`, then give the lecturer the join, host and projector links and a short list of what was added.
 4. Content stays hidden from students until it is launched. Launch (`stage_control`) only when the lecturer asks during class.
