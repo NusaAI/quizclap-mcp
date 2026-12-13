@@ -1,9 +1,9 @@
 {
   "name": "quizclap",
   "title": "QuizClap Live Classroom MCP Server",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "icon": "https://quizclap.com/icon-512.png",
-  "description": "Remote Streamable HTTP MCP server (27 tools) for educators, trainers and seminar hosts to author classroom and workshop events, polls, timed LaTeX quizzes, Pre-test/Post-test evaluations, Moodle XML/GIFT banks, images and post-session reports. QuizClap contains no embedded AI models and runs no AI grading or AI proctoring; no AI makes or influences any decision about a student.",
+  "description": "Remote Streamable HTTP MCP server (26 tools) for educators, trainers and seminar hosts to author classroom and workshop events, polls, timed LaTeX quizzes, Pre-test/Post-test evaluations, Moodle XML/GIFT banks, images and post-session reports. QuizClap contains no embedded AI models and runs no AI grading or AI proctoring; no AI makes or influences any decision about a student.",
   "endpoint": "https://quizclap.com/mcp",
   "transport": "streamable-http",
   "documentation": "https://quizclap.com/ai-guide",

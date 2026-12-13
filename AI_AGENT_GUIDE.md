@@ -13,8 +13,6 @@ When unsure, use Mode A and say which file to import.
 
 If the lecturer's QuizClap runs at another address (a university copy), use that address everywhere this file says `https://quizclap.com`.
 
-QuizClap was called LectureLive before. The environment variable `LECTURELIVE_API_KEY` (alongside `QUIZCLAP_API_KEY`) and the MCP server name `lecturelive` keep the old name so existing setups go on working, and files exported under the old name import as before.
-
 ## 1. Quick-start prompts for lecturers
 
 Copy one of these into your AI chat, attach this file and your slides or notes, and fill in the parts in brackets.
@@ -72,7 +70,7 @@ Pick one format and give the lecturer one code block or one file.
 | GIFT | Plain text for Moodle and QuizClap | Import file (.gift or .txt), Quick paste, or Moodle import |
 | Aiken | Simplest one-answer questions | Import file (.txt), Quick paste, or Moodle import |
 
-QuizClap also reads Excel (.xlsx), CSV, Word 2010 tables (.docx, Moodle's wordtable layout), Blackboard (.zip, .dat), Moodle Embedded answers (Cloze) and Missing word files. It exports an event's questions in all of these except Missing word, which is import only (export GIFT instead, and import that file as GIFT).
+QuizClap also reads Excel (.xlsx), CSV, TSV, 2-column Flashcards, Word 2010 tables (.docx, Moodle's wordtable layout), Blackboard and Canvas QTI 1.2 (.zip, .dat), Moodle Embedded answers (Cloze) and Missing word files, and auto-detects spreadsheet columns from Google Forms / Sheets, Kahoot, Quizizz / Wayground, Blooket, Gimkit, Socrative, Poll Everywhere, Wooclap and AhaSlides templates. It exports an event's questions in Moodle XML, GIFT, Aiken, Word table, Blackboard, Cloze, Excel, CSV and JSON (for Missing word, export GIFT instead, and import that file as GIFT).
 
 ### 2.1 QuizClap JSON (recommended)
 
@@ -144,10 +142,10 @@ Poll question kinds (`kind`):
 
 - `autoEnd`: `true` ends a question's timer as soon as every player online has answered.
 - `gameStyle`: `"simple"` (default: calm classroom quiz, instant buttons), `"arena"` (3s read curtain, climber, streak and misconception spotlights), `"team"` (auto-balanced team pennant race), or `"coop"` (whole class works together against `coopTarget`, 50 to 95%, default 75%).
-- `scoring`: `"speed"` (default: 500 to 1,000 by response time), `"accuracy"` (flat 1,000 with no speed pressure), `"cbm"` (calibrated certainty-based marking, -600 to +1,000), or `"cbm_speed"` (calibrated certainty-based marking with 500/700/900 base, -200/-600 penalties, plus a 0 to 100 speed bonus on correct answers). `readSeconds` (0 to 15) sets the read-first delay before answer buttons turn on.
+- `scoring`: `"speed"` (default: 500 to 1,000 by response time), `"accuracy"` (flat 1,000 with no speed pressure), `"cbm"` (calibrated certainty-based marking, -600 to +1,000), or `"cbm_speed"` (calibrated certainty-based marking with 500/700/900 base, -200/-600 penalties, plus a 0 to 100 speed bonus on correct answers). `readSeconds` (0 to 60, also optional per question) sets the read-first delay before answer buttons turn on.
 - Up to 50 questions per quiz and 30 quizzes per event.
 
-Every quiz question has `kind`, `text` (up to 300 characters), `seconds` (5 to 240, default 20), `points` and `explain` (up to 600 characters, shown at the reveal).
+Every quiz question has `kind`, `text` (up to 1,500 characters), `options` (up to 300 characters each), `seconds` (5 to 240, default 20), `points`, `explain` (up to 1,000 characters, shown at the reveal), and optional `readSeconds` (0 to 60), `clo` (learning outcome tag up to 24 characters) and `marks` (closed-book quizzes: 0 to 100 in steps of 0.25, default 1, 0 = practice; every question in a `poolCount` exam must carry the same marks).
 
 | kind | Fields | Notes |
 | --- | --- | --- |
@@ -157,7 +155,7 @@ Every quiz question has `kind`, `text` (up to 300 characters), `seconds` (5 to 2
 | `type` | `accept` (up to 10 answers, each up to 80 characters) | Students type the answer. Numbers match by value, so 9.80 equals 9.8. Case does not matter. |
 | `order` | `options` (2 to 6) in the RIGHT order | Phones show them shuffled. |
 
-`points`: `"normal"` (up to 1,000 for a fast right answer), `"double"` (up to 2,000) or `"none"` (practice, no points).
+`points`: `"normal"` (up to 1,000 for a fast right answer), `"double"` (up to 2,000) or `"none"` (practice, no points). In a closed-book quiz, `marks` sets the score instead; a question without `marks` counts as 1 mark (`"none"` as 0, `"double"` as 2).
 
 Any poll or quiz question may also carry `"image"` (a picture id, Mode B only) and `"alt"` (what the picture shows).
 
@@ -340,11 +338,11 @@ Aiken holds only questions with one right answer: a line for the question, optio
 
 ### Writing questions
 
-- One idea per question, at most about 120 characters, so it fits a phone without scrolling.
-- Wrong options are real misconceptions students hold, never joke options. Keep options short (under about 40 characters) and similar in length.
+- One idea per question: keep live game questions concise (around 120 characters so they read at a glance), or up to 1,500 characters for closed-book exam vignettes, case studies, and code snippets.
+- Wrong options are real misconceptions students hold, never joke options. Keep live-game options short (under about 40 characters) and similar in length; closed-book exam options may run up to 300 characters.
 - Typed numeric answers: list every accepted form in `accept` (`["9.81", "9.8"]`). Numbers match by value. Put the unit in the question ("in m/s2?"), never in the answer.
 - Parameterized STEM numeric variants (`numSpec` on `kind: "type"`): put `{var}` placeholders in `text` (for example `"Find force $F$ in N when $m = {m}$ kg and $a = {a}$ m/s^2."`) and attach `"numSpec": { "vars": [{ "name": "m", "min": 2, "max": 8, "step": 1 }, { "name": "a", "min": 3, "max": 9, "step": 1 }], "formula": "m * a", "tolPct": 1 }`. Each student gets deterministic random values and is graded within `±tolPct%`.
-- Supervised closed-book quizzes and exam papers (`closedBook` on a quiz, Pro & Campus plans; no AI or camera proctoring, students pay $0): pass `"closedBook": { "enabled": true, "mode": "quiz" | "exam", "devices": "tablet_laptop" | "any" | "seb", "examMinutes": 30, "poolCount": 10, "lockOnLeave": true, "graceSeconds": 8, "calculator": true, "presenceCheck": true, "twoStageTeam": false }` to enforce Student ID + rotating 4-digit Room PIN, neutral per-student shuffled options, focus-leave warnings/locks, and held results until lecturer release.
+- Supervised closed-book quizzes and exam papers (`closedBook` on a quiz, Pro & Campus plans; no AI or camera proctoring, students pay $0): pass `"closedBook": { "enabled": true, "mode": "quiz" | "exam", "devices": "tablet_laptop" | "any" | "seb", "examMinutes": 30, "poolCount": 10, "lockOnLeave": true, "graceSeconds": 8, "calculator": true, "twoStageTeam": false }` to enforce Student ID + rotating 4-digit Room PIN, neutral per-student shuffled options, focus-leave warnings/locks, closed Q&A for the whole session (until the quiz stops or results are released), an instant tap-to-return curtain over an unfocused exam window (absences of 2 s or more, and answers sent within 10 s of returning, are noted for the lecturer only), and held results until lecturer release. Closed-book questions score in `marks`; the 2-digit presence check is a button the lecturer presses during the quiz, not a setting.
 - Timers: 20 seconds for recall, 30 for a concept, 60 to 120 for a calculation.
 - `"double"` points for the hardest one or two questions, `"none"` for a practice question.
 - Every quiz question gets an `explain` line: why the right answer is right, or the step most students miss.
@@ -391,6 +389,8 @@ Agents in a terminal or a script, and apps without sign-in, use an API key as be
 
 1. The lecturer logs in at https://quizclap.com/host, opens **My events**, then the **AI & API keys** tab, chooses a key scope (`read` for reports and question banks, with no Student IDs anywhere; `teach` for authoring, live stage control and student-ID gradebooks; or `full` including delete/clear actions), types a name and presses **Make a new key**. The key starts with `llk_` and is shown only once.
 2. Save it as the environment variable `QUIZCLAP_API_KEY` or `LECTURELIVE_API_KEY` (both names work across examples; keep it in the agent's `.env` file or the system environment).
+
+QuizClap was called LectureLive before. The environment variable `LECTURELIVE_API_KEY` (alongside `QUIZCLAP_API_KEY`) and the MCP server name `lecturelive` keep the old name so existing setups go on working, and files exported under the old name import as before.
 
 Key safety, always:
 
@@ -460,7 +460,7 @@ Claude Desktop runs remote servers through the `mcp-remote` bridge in `claude_de
 }
 ```
 
-### The 27 MCP tools
+### The 26 MCP tools
 
 | Tool | What it does |
 | --- | --- |
@@ -490,7 +490,6 @@ Claude Desktop runs remote servers through the `mcp-remote` bridge in `claude_de
 | `upload_image` | Uploads an AVIF, WebP, PNG or JPEG (`data_base64`, at most 1 MB) and returns its id |
 | `list_images` | The event's pictures, with whether a question uses them |
 | `delete_image` | Deletes a picture (`force` to delete one a question still shows) |
-| `get_usage` | Site admins only: how much of the free Cloudflare plan is used today. A lecturer's key gets 403. |
 
 `add_content` `format` is one of `auto` (the default: detected from the content), `quick_paste`, `json`, `moodle_xml`, `all_or_nothing`, `gift`, `aiken`, `cloze`, `missingword` and `blackboard` for `text`, plus `wordtable` (.docx), `xlsx` and `csv` for `file_base64`. `set` (`quiz`, `poll`, `pollset` or `survey`) says what questions become when the content does not say. The reply lists what was added, the format read and notes on anything left out.
 
@@ -525,7 +524,6 @@ The same actions under `https://quizclap.com/api`, with the same header. Request
 | `GET /events/<CODE>/export?what=content&format=moodle_xml` | Questions as a file: `moodle_xml`, `all_or_nothing`, `gift`, `aiken`, `wordtable`, `blackboard`, `cloze`, `xlsx`, `csv` or `json` |
 | `POST /events/<CODE>/images` | Upload a picture: raw bytes with `Content-Type: image/avif`, `image/webp`, `image/png` or `image/jpeg` |
 | `GET /events/<CODE>/images` and `DELETE /events/<CODE>/images/<id>` | List or delete pictures |
-| `GET /usage` | Free plan use today (site admins only; 403 for a lecturer's key) |
 
 With curl (the key comes from the environment):
 

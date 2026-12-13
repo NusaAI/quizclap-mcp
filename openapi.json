@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "QuizClap Live Classroom",
-    "version": "1.1.1",
+    "version": "1.1.2",
     "description": "Build and run live university classes on QuizClap: anonymous Q&A, polls, LaTeX quizzes, Moodle imports and exports, and post-class reports. Each operation is one QuizClap tool, the same as the MCP server at https://quizclap.com/mcp. QuizClap contains no embedded AI models and runs no AI grading or AI proctoring. Guide: https://quizclap.com/AI_AGENT_GUIDE.md",
     "contact": {
       "name": "QuizClap Support",
@@ -167,7 +167,7 @@
           },
           "readSeconds": {
             "type": "integer",
-            "description": "Read-first curtain delay before the answer buttons turn on, 0 to 15 seconds (default 0 in simple, 3 in game modes)"
+            "description": "Read-first curtain delay before the answer buttons turn on, 0 to 60 seconds (default 0 in simple, 3 in game modes)"
           },
           "coopTarget": {
             "type": "integer",
@@ -208,7 +208,7 @@
               },
               "examMinutes": {
                 "type": "integer",
-                "description": "Exam paper duration in minutes (editor 3 to 180, accepted 1 to 240, default 20)"
+                "description": "Exam paper duration in minutes (1 to 240, default 20)"
               },
               "poolCount": {
                 "type": "integer",
@@ -228,7 +228,7 @@
               },
               "presenceCheck": {
                 "type": "boolean",
-                "description": "Enable 2-digit projector presence verification"
+                "description": "Accepted for older quizzes and ignored: the 2-digit presence check is a button the lecturer presses during the quiz"
               },
               "twoStageTeam": {
                 "type": "boolean",
@@ -390,13 +390,13 @@
           "text": {
             "type": "string",
             "description": "The question",
-            "maxLength": 300
+            "maxLength": 1500
           },
           "options": {
             "type": "array",
             "items": {
               "type": "string",
-              "maxLength": 120
+              "maxLength": 300
             },
             "description": "one, multi: 2 to 6 options. order: the items IN THE CORRECT ORDER (phones see them shuffled). Not used for tf and type."
           },
@@ -432,7 +432,18 @@
           "explain": {
             "type": "string",
             "description": "Shown after the answer is revealed",
-            "maxLength": 600
+            "maxLength": 1000
+          },
+          "readSeconds": {
+            "type": "integer",
+            "description": "Optional per-question read-first delay before answer buttons open, 0 to 60 seconds (overrides quiz readSeconds)"
+          },
+          "marks": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "multipleOf": 0.25,
+            "description": "Closed-book quizzes only: marks for a right answer, 0 to 100 in steps of 0.25 (default 1; 0 = practice). A poolCount exam needs equal marks on every question."
           },
           "clo": {
             "type": "string",

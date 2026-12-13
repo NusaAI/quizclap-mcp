@@ -17,7 +17,7 @@ The full reference (every field, format and limit) is https://quizclap.com/AI_AG
 
 - QuizClap is built first for university lectures and STEM teaching, and works the same way for seminars, workshops, training sessions, and academic or professional conferences. The same tools apply: one event per session.
 - **Free** ($0, no credit card): up to 100 live participants per session (no monthly reset), unlimited moderated anonymous Q&A with LaTeX, 2 poll sets, 1 timed quiz and up to 20 Smart Pocket Slides per event (7-day idle retention).
-- **Individual Pro:** up to 500 live participants, unlimited poll sets and quizzes, up to 100 Smart Pocket Slides, closed-book quizzes (Room PIN, Safe Exam Browser), Live Slide Snap, a custom event logo and these 27 MCP tools. **Campus Packages** give Pro to 15 or more named lecturer seats.
+- **Individual Pro:** up to 500 live participants, unlimited poll sets and quizzes, up to 100 Smart Pocket Slides, closed-book quizzes (Room PIN, Safe Exam Browser), Live Slide Snap, a custom event logo and these 26 MCP tools. **Campus Packages** give Pro to 15 or more named lecturer seats.
 - Never quote a paid price from memory. Prices change with launch offers and currency; send the lecturer to https://quizclap.com/pricing.
 - If a call is refused because of a Free plan limit, tell the lecturer which limit was reached and point to https://quizclap.com/pricing. Do not retry the same call.
 
@@ -35,7 +35,8 @@ The full reference (every field, format and limit) is https://quizclap.com/AI_AG
 
 ## Writing questions
 
-- One idea per question, under about 120 characters so it fits a phone. Options under about 40 characters.
+- One idea per question: concise (around 120 characters) for fast live games, or up to 1,500 characters (options up to 300 characters, explanations up to 1,000 characters) for closed-book exam vignettes and case studies.
+- Question banks from Google Forms / Sheets, Kahoot, Quizizz / Wayground, Blooket, Gimkit, Socrative, Poll Everywhere, Wooclap, AhaSlides, Canvas QTI, Moodle XML, GIFT, Aiken, Word tables, Excel, CSV or TSV go in through `add_content` with `text` and `format`, or `file_base64` and `file_name`.
 - Wrong options are real misconceptions, never joke answers.
 - Typed numeric answers list every accepted form in `accept` (`["9.81", "9.8"]`); numbers match by value. Put the unit in the question.
 - Math: inline `$...$`, display `$$...$$`. In JSON every backslash is doubled: `"$\\frac{dT}{dx}$"`. A literal dollar next to a number is `\$5`.
